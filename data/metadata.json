@@ -1,0 +1,67 @@
+{
+    "11_1.html": {
+        "section": "11.1",
+        "url": "https://www.postgresql.org/docs/17/indexes-intro.html",
+        "downloaded_at": "2026-12-06T19:59:47.833611"
+    },
+    "11_2.html": {
+        "section": "11.2",
+        "url": "https://www.postgresql.org/docs/17/indexes-types.html",
+        "downloaded_at": "2026-12-06T19:59:48.502361"
+    },
+    "11_3.html": {
+        "section": "11.3",
+        "url": "https://www.postgresql.org/docs/17/indexes-multicolumn.html",
+        "downloaded_at": "2026-12-06T19:59:49.142128"
+    },
+    "11_4.html": {
+        "section": "11.4",
+        "url": "https://www.postgresql.org/docs/17/indexes-ordering.html",
+        "downloaded_at": "2026-12-06T19:59:50.025907"
+    },
+    "11_5.html": {
+        "section": "11.5",
+        "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html",
+        "downloaded_at": "2026-12-06T19:59:50.648143"
+    },
+    "11_6.html": {
+        "section": "11.6",
+        "url": "https://www.postgresql.org/docs/17/indexes-unique.html",
+        "downloaded_at": "2026-12-06T19:59:51.209014"
+    },
+    "11_7.html": {
+        "section": "11.7",
+        "url": "https://www.postgresql.org/docs/17/indexes-expressional.html",
+        "downloaded_at": "2026-12-06T19:59:51.830328"
+    },
+    "11_8.html": {
+        "section": "11.8",
+        "url": "https://www.postgresql.org/docs/17/indexes-partial.html",
+        "downloaded_at": "2026-12-06T19:59:52.768860"
+    },
+    "11_9.html": {
+        "section": "11.9",
+        "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html",
+        "downloaded_at": "2026-12-06T19:59:53.363944"
+    },
+    "11_10.html": {
+        "section": "11.10",
+        "url": "https://www.postgresql.org/docs/17/indexes-opclass.html",
+        "downloaded_at": "2026-12-06T19:59:53.987721"
+    },
+    "11_11.html": {
+        "section": "11.11",
+        "url": "https://www.postgresql.org/docs/17/indexes-collations.html",
+        "downloaded_at": "2026-12-06T19:59:54.576430"
+    },
+    "11_12.html": {
+        "section": "11.12",
+        "url": "https://www.postgresql.org/docs/17/indexes-examine.html",
+        "downloaded_at": "2026-12-06T19:59:55.541885"
+    },
+    "14_1.html": {
+        "section": "14.1",
+        "url": "https://www.postgresql.org/docs/17/using-explain.html",
+        "downloaded_at": "2026-12-06T19:59:56.162762"
+    }
+}

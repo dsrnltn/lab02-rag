@@ -1,0 +1,404 @@
+[
+    {
+        "answer": "По умолчанию команда CREATE INDEX в PostgreSQL создаёт B-tree индексы.",
+        "source_ids": [
+            "fixed_11-2-index-types_1"
+        ],
+        "status": "answered",
+        "retrieval_ids": [
+            "fixed_11-2-index-types_1",
+            "fixed_11-6-unique-indexes_1",
+            "fixed_11-8-partial-indexes_6",
+            "fixed_11-1-introduction_5"
+        ],
+        "context_ids": [
+            "fixed_11-2-index-types_1",
+            "fixed_11-6-unique-indexes_1",
+            "fixed_11-8-partial-indexes_6",
+            "fixed_11-1-introduction_5"
+        ],
+        "valid_sources": true,
+        "sources": [
+            {
+                "id": "fixed_11-2-index-types_1",
+                "path": "docs/indexes/11-2-index-types.md",
+                "start_line": 1,
+                "end_line": 21,
+                "url": "https://www.postgresql.org/docs/17/indexes-types.html"
+            }
+        ],
+        "latency": 0.7798952000002828,
+        "question_id": 1,
+        "question": "Какой тип индекса PostgreSQL создаёт по умолчанию?"
+    },
+    {
+        "answer": "PostgreSQL поддерживает следующие типы индексов: B-tree, Hash, GiST, SP-GiST, GIN, BRIN, а также расширение bloom (bloom filter index access method). По умолчанию команда CREATE INDEX создает B-tree индексы.",
+        "source_ids": [
+            "fixed_11-2-index-types_1"
+        ],
+        "status": "answered",
+        "retrieval_ids": [
+            "fixed_11-2-index-types_1",
+            "fixed_11-2-index-types_8",
+            "fixed_11-9-index-only-scans_1",
+            "fixed_11-8-partial-indexes_6"
+        ],
+        "context_ids": [
+            "fixed_11-2-index-types_1",
+            "fixed_11-2-index-types_8",
+            "fixed_11-9-index-only-scans_1",
+            "fixed_11-8-partial-indexes_6"
+        ],
+        "valid_sources": true,
+        "sources": [
+            {
+                "id": "fixed_11-2-index-types_1",
+                "path": "docs/indexes/11-2-index-types.md",
+                "start_line": 1,
+                "end_line": 21,
+                "url": "https://www.postgresql.org/docs/17/indexes-types.html"
+            }
+        ],
+        "latency": 1.0631453000000874,
+        "question_id": 2,
+        "question": "Какие типы индексов поддерживает PostgreSQL?"
+    },
+    {
+        "answer": "Команда EXPLAIN используется для получения плана выполнения запроса. С опцией ANALIZE она выполняет запрос и отображает фактические количество строк и время выполнения для каждого узла плана.",
+        "source_ids": [
+            "fixed_14-1-using-explain_30",
+            "fixed_14-1-using-explain_49",
+            "fixed_14-1-using-explain_40"
+        ],
+        "status": "answered",
+        "retrieval_ids": [
+            "fixed_14-1-using-explain_30",
+            "fixed_14-1-using-explain_49",
+            "fixed_14-1-using-explain_40",
+            "fixed_14-1-using-explain_1"
+        ],
+        "context_ids": [
+            "fixed_14-1-using-explain_30",
+            "fixed_14-1-using-explain_49",
+            "fixed_14-1-using-explain_40",
+            "fixed_14-1-using-explain_1"
+        ],
+        "valid_sources": true,
+        "sources": [
+            {
+                "id": "fixed_14-1-using-explain_30",
+                "path": "docs/query-plans/14-1-using-explain.md",
+                "start_line": 339,
+                "end_line": 354,
+                "url": "https://www.postgresql.org/docs/17/using-explain.html"
+            },
+            {
+                "id": "fixed_14-1-using-explain_49",
+                "path": "docs/query-plans/14-1-using-explain.md",
+                "start_line": 549,
+                "end_line": 553,
+                "url": "https://www.postgresql.org/docs/17/using-explain.html"
+            },
+            {
+                "id": "fixed_14-1-using-explain_40",
+                "path": "docs/query-plans/14-1-using-explain.md",
+                "start_line": 467,
+                "end_line": 484,
+                "url": "https://www.postgresql.org/docs/17/using-explain.html"
+            }
+        ],
+        "latency": 1.23936730000014,
+        "question_id": 3,
+        "question": "Для чего используется команда EXPLAIN?"
+    },
+    {
+        "answer": "PostgreSQL может получить данные непосредственно из индекса, не обращаясь к таблице (index-only scan), если выполнены следующие условия: 1. Тип индекса поддерживает index-only scan (например, B-tree всегда поддерживает, а GIN — нет, так как хранит только часть данных). 2. Запрос ссылается только на столбцы, которые хранятся в индексе. 3. Каждая извлеченная строка должна быть видимой для MVCC-снапшота запроса (проверка видимости).",
+        "source_ids": [
+            "fixed_11-9-index-only-scans_2",
+            "fixed_11-9-index-only-scans_3"
+        ],
+        "status": "answered",
+        "retrieval_ids": [
+            "fixed_11-9-index-only-scans_3",
+            "fixed_11-8-partial-indexes_6",
+            "fixed_11-9-index-only-scans_2",
+            "fixed_11-8-partial-indexes_12"
+        ],
+        "context_ids": [
+            "fixed_11-9-index-only-scans_3",
+            "fixed_11-8-partial-indexes_6",
+            "fixed_11-9-index-only-scans_2",
+            "fixed_11-8-partial-indexes_12"
+        ],
+        "valid_sources": true,
+        "sources": [
+            {
+                "id": "fixed_11-9-index-only-scans_2",
+                "path": "docs/indexes/11-9-index-only-scans.md",
+                "start_line": 3,
+                "end_line": 8,
+                "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html"
+            },
+            {
+                "id": "fixed_11-9-index-only-scans_3",
+                "path": "docs/indexes/11-9-index-only-scans.md",
+                "start_line": 7,
+                "end_line": 24,
+                "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html"
+            }
+        ],
+        "latency": 1.8896749000000455,
+        "question_id": 4,
+        "question": "Когда PostgreSQL может получить данные непосредственно из индекса, не обращаясь к таблице?"
+    },
+    {
+        "answer": "В предоставленном контексте отсутствует информация о том, как порядок столбцов в составном индексе влияет на возможность его использования. Контекст содержит материалы о частичных индексах (раздел 11.8) и общую рекомендацию по использованию составных индексов (раздел 11.3), но не описывает механизм работы составных индексов или правила порядка колонок (например, leftmost prefix rule).",
+        "source_ids": [],
+        "status": "insufficient_context",
+        "retrieval_ids": [
+            "fixed_11-8-partial-indexes_7",
+            "fixed_11-8-partial-indexes_12",
+            "fixed_11-8-partial-indexes_1",
+            "fixed_11-3-multicolumn-indexes_5"
+        ],
+        "context_ids": [
+            "fixed_11-8-partial-indexes_7",
+            "fixed_11-8-partial-indexes_12",
+            "fixed_11-8-partial-indexes_1",
+            "fixed_11-3-multicolumn-indexes_5"
+        ],
+        "valid_sources": true,
+        "sources": [],
+        "latency": 1.3336279999998624,
+        "question_id": 5,
+        "question": "Как влияет порядок столбцов составного индекса на возможность его использования?"
+    },
+    {
+        "answer": "Частичный индекс занимает меньше места, так как в нем хранятся записи только для тех строк таблицы, которые удовлетворяют определенному условию (предикату). Это позволяет исключить из индекса частые значения (например, те, что составляют более нескольких процентов всех строк), для которых индекс все равно не использовался бы. Уменьшение размера индекса ускоряет те запросы, которые действительно используют этот индекс. Кроме того, частичный индекс может ускорять операции обновления таблицы, так как индекс не требует обновления во всех случаях (например, когда изменяются строки, не попадающие под условие предиката).",
+        "source_ids": [
+            "fixed_11-8-partial-indexes_1"
+        ],
+        "status": "answered",
+        "retrieval_ids": [
+            "fixed_11-8-partial-indexes_7",
+            "fixed_11-8-partial-indexes_1",
+            "fixed_11-8-partial-indexes_3",
+            "fixed_11-8-partial-indexes_6"
+        ],
+        "context_ids": [
+            "fixed_11-8-partial-indexes_7",
+            "fixed_11-8-partial-indexes_1",
+            "fixed_11-8-partial-indexes_3",
+            "fixed_11-8-partial-indexes_6"
+        ],
+        "valid_sources": true,
+        "sources": [
+            {
+                "id": "fixed_11-8-partial-indexes_1",
+                "path": "docs/indexes/11-8-partial-indexes.md",
+                "start_line": 1,
+                "end_line": 5,
+                "url": "https://www.postgresql.org/docs/17/indexes-partial.html"
+            }
+        ],
+        "latency": 1.9848627000001215,
+        "question_id": 6,
+        "question": "Почему частичный индекс может занимать меньше места и ускорять запросы?"
+    },
+    {
+        "answer": "B-tree-индексы ускоряют запросы с конструкцией ORDER BY LIMIT, потому что они хранят записи в отсортированном порядке (по умолчанию по возрастанию). Это позволяет планеру запросов извлечь необходимые первые n строк напрямую из индекса, избегая необходимости просматривать и сортировать весь набор данных. Явная сортировка требует обработки всех данных для определения первых n строк, тогда как сканирование индекса останавливается после извлечения требуемого количества строк. Для того чтобы проверить по плану выполнения, что отдельная сортировка не выполняется, необходимо убедиться, что в плане отсутствует узел Sort, а вместо него используется индексный скан (Index Scan или Index Only Scan), соответствующий спецификации ORDER BY. Только B-tree-индексы в PostgreSQL могут возвращать строки в отсортированном порядке, что позволяет избежать отдельного шага сортировки.",
+        "source_ids": [
+            "fixed_11-4-indexes-ordering_2",
+            "fixed_11-4-indexes-ordering_1"
+        ],
+        "status": "answered",
+        "retrieval_ids": [
+            "fixed_11-4-indexes-ordering_2",
+            "fixed_11-4-indexes-ordering_1",
+            "fixed_11-3-multicolumn-indexes_2",
+            "fixed_14-1-using-explain_13"
+        ],
+        "context_ids": [
+            "fixed_11-4-indexes-ordering_2",
+            "fixed_11-4-indexes-ordering_1",
+            "fixed_11-3-multicolumn-indexes_2",
+            "fixed_14-1-using-explain_13"
+        ],
+        "valid_sources": true,
+        "sources": [
+            {
+                "id": "fixed_11-4-indexes-ordering_2",
+                "path": "docs/indexes/11-4-indexes-ordering.md",
+                "start_line": 5,
+                "end_line": 9,
+                "url": "https://www.postgresql.org/docs/17/indexes-ordering.html"
+            },
+            {
+                "id": "fixed_11-4-indexes-ordering_1",
+                "path": "docs/indexes/11-4-indexes-ordering.md",
+                "start_line": 1,
+                "end_line": 5,
+                "url": "https://www.postgresql.org/docs/17/indexes-ordering.html"
+            }
+        ],
+        "latency": 2.7259707999996863,
+        "question_id": 7,
+        "question": "Почему B-tree может ускорить ORDER BY LIMIT и как проверить по плану, что отдельная сортировка не выполняется?"
+    },
+    {
+        "answer": "PostgreSQL объединяет результаты нескольких индексов, формируя условия `AND` и `OR` поверх нескольких сканирований индексов. В частности, оператор bitmap scan (битовое сканирование) используется для смягчения стоимости случайного доступа к данным таблицы (heap), выполняя доступ к строкам в отсортированном порядке. В плане запроса это отображается как Bitmap Heap Scan, который использует результаты предварительного Bitmap Index Scan, объединяющего TID-ы из нескольких индексов.",
+        "source_ids": [
+            "fixed_11-5-combining-multiple-indexes_1",
+            "fixed_11-9-index-only-scans_1"
+        ],
+        "status": "partial",
+        "retrieval_ids": [
+            "fixed_11-9-index-only-scans_1",
+            "fixed_11-6-unique-indexes_1",
+            "fixed_11-5-combining-multiple-indexes_1",
+            "fixed_11-8-partial-indexes_6"
+        ],
+        "context_ids": [
+            "fixed_11-9-index-only-scans_1",
+            "fixed_11-6-unique-indexes_1",
+            "fixed_11-5-combining-multiple-indexes_1",
+            "fixed_11-8-partial-indexes_6"
+        ],
+        "valid_sources": true,
+        "sources": [
+            {
+                "id": "fixed_11-5-combining-multiple-indexes_1",
+                "path": "docs/indexes/11-5-combining-multiple-indexes.md",
+                "start_line": 1,
+                "end_line": 5,
+                "url": "https://www.postgresql.org/docs/17/indexes-bitmap-scans.html"
+            },
+            {
+                "id": "fixed_11-9-index-only-scans_1",
+                "path": "docs/indexes/11-9-index-only-scans.md",
+                "start_line": 1,
+                "end_line": 5,
+                "url": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html"
+            }
+        ],
+        "latency": 1.9596652999998696,
+        "question_id": 8,
+        "question": "Как PostgreSQL объединяет результаты нескольких индексов и как это отображается в плане запроса?"
+    },
+    {
+        "answer": "Для проверки точности оценок планировщика и сравнения оценочного и фактического числа строк необходимо использовать опцию `ANALYZE` в команде `EXPLAIN` (то есть выполнять `EXPLAIN ANALYZE`). Эта опция приводит к фактическому выполнению запроса. В выводе отображаются фактическое количество строк и общее время выполнения, накопленные внутри каждого узла плана, а также те же самые оценки, что показывает обычный `EXPLAIN`. Таким образом, можно визуально сопоставить значения `rows=` (оценка) и фактические значения в выводе.",
+        "source_ids": [
+            "fixed_14-1-using-explain_30"
+        ],
+        "status": "answered",
+        "retrieval_ids": [
+            "fixed_14-1-using-explain_30",
+            "fixed_14-1-using-explain_2",
+            "fixed_14-1-using-explain_26",
+            "fixed_14-1-using-explain_40"
+        ],
+        "context_ids": [
+            "fixed_14-1-using-explain_30",
+            "fixed_14-1-using-explain_2",
+            "fixed_14-1-using-explain_26",
+            "fixed_14-1-using-explain_40"
+        ],
+        "valid_sources": true,
+        "sources": [
+            {
+                "id": "fixed_14-1-using-explain_30",
+                "path": "docs/query-plans/14-1-using-explain.md",
+                "start_line": 339,
+                "end_line": 354,
+                "url": "https://www.postgresql.org/docs/17/using-explain.html"
+            }
+        ],
+        "latency": 1.8552381000004061,
+        "question_id": 9,
+        "question": "Как с помощью EXPLAIN ANALYZE сравнить оценочное и фактическое число строк?"
+    },
+    {
+        "answer": "Информации о максимальном количестве одновременных подключений сервера PostgreSQL нет в предоставленном контексте.",
+        "source_ids": [],
+        "status": "insufficient_context",
+        "retrieval_ids": [
+            "fixed_11-1-introduction_5",
+            "fixed_11-9-index-only-scans_1",
+            "fixed_11-3-multicolumn-indexes_1",
+            "fixed_11-2-index-types_8"
+        ],
+        "context_ids": [
+            "fixed_11-1-introduction_5",
+            "fixed_11-9-index-only-scans_1",
+            "fixed_11-3-multicolumn-indexes_1",
+            "fixed_11-2-index-types_8"
+        ],
+        "valid_sources": true,
+        "sources": [],
+        "latency": 0.7030002999999851,
+        "question_id": 10,
+        "question": "Какое максимальное количество одновременных подключений выдержит мой сервер PostgreSQL?"
+    },
+    {
+        "answer": "Исходя из предоставленного контекста, невозможно определить точное время выполнения запроса в миллисекундах для вашей базы данных. Документация описывает механизм планировщика PostgreSQL и использование команды EXPLAIN, которая предоставляет оценки стоимости (cost) плана запроса, а также количество строк и страниц, но не предсказывает фактическое время выполнения в миллисекундах для конкретной пользовательской базы данных без выполнения самого запроса или использования модифицированной команды EXPLAIN (ANALYZE), которую не хватает в предоставленных фрагментах. Предоставленные источники объясняют, как рассчитывается оценка стоимости (например, на основе seq_page_cost и cpu_tuple_cost), но не дают формулы для прямого перевода этих значений в миллисекунды для произвольного запроса без конкретных характеристик оборудования и объема данных.",
+        "source_ids": [
+            "fixed_14-1-using-explain_7",
+            "fixed_14-1-using-explain_8"
+        ],
+        "status": "insufficient_context",
+        "retrieval_ids": [
+            "fixed_11-12-examining-index-usage_3",
+            "fixed_14-1-using-explain_8",
+            "fixed_14-1-using-explain_7",
+            "fixed_14-1-using-explain_11"
+        ],
+        "context_ids": [
+            "fixed_11-12-examining-index-usage_3",
+            "fixed_14-1-using-explain_8",
+            "fixed_14-1-using-explain_7",
+            "fixed_14-1-using-explain_11"
+        ],
+        "valid_sources": true,
+        "sources": [
+            {
+                "id": "fixed_14-1-using-explain_7",
+                "path": "docs/query-plans/14-1-using-explain.md",
+                "start_line": 40,
+                "end_line": 66,
+                "url": "https://www.postgresql.org/docs/17/using-explain.html"
+            },
+            {
+                "id": "fixed_14-1-using-explain_8",
+                "path": "docs/query-plans/14-1-using-explain.md",
+                "start_line": 60,
+                "end_line": 73,
+                "url": "https://www.postgresql.org/docs/17/using-explain.html"
+            }
+        ],
+        "latency": 2.8325078000002577,
+        "question_id": 11,
+        "question": "Сколько миллисекунд будет выполняться запрос на моей базе данных?"
+    },
+    {
+        "answer": "",
+        "source_ids": [],
+        "status": "insufficient_context",
+        "retrieval_ids": [
+            "fixed_11-2-index-types_7",
+            "fixed_11-2-index-types_9",
+            "fixed_11-8-partial-indexes_12",
+            "fixed_11-8-partial-indexes_1"
+        ],
+        "context_ids": [
+            "fixed_11-2-index-types_7",
+            "fixed_11-2-index-types_9",
+            "fixed_11-8-partial-indexes_12",
+            "fixed_11-8-partial-indexes_1"
+        ],
+        "valid_sources": true,
+        "sources": [],
+        "latency": 0.6297869999998511,
+        "question_id": 12,
+        "question": "Какой индекс обеспечит максимальную скорость на моей конкретной таблице при неизвестном распределении данных?"
+    }
+]

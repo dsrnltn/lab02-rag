@@ -1,0 +1,106 @@
+[
+    {
+        "id": 1,
+        "type": "direct",
+        "question": "Какой тип индекса PostgreSQL создаёт по умолчанию?",
+        "expected_facts": "По умолчанию PostgreSQL создаёт B-tree индекс.",
+        "sources": [
+            "docs/indexes/11-2-index-types.md"
+        ]
+    },
+    {
+        "id": 2,
+        "type": "direct",
+        "question": "Какие типы индексов поддерживает PostgreSQL?",
+        "expected_facts": "B-tree, Hash, GiST, SP-GiST, GIN и BRIN.",
+        "sources": [
+            "docs/indexes/11-2-index-types.md"
+        ]
+    },
+    {
+        "id": 3,
+        "type": "direct",
+        "question": "Для чего используется команда EXPLAIN?",
+        "expected_facts": "Для просмотра плана выполнения запроса, выбранного планировщиком.",
+        "sources": [
+            "docs/query-plans/14-1-using-explain.md"
+        ]
+    },
+    {
+        "id": 4,
+        "type": "paraphrased",
+        "question": "Когда PostgreSQL может получить данные непосредственно из индекса, не обращаясь к таблице?",
+        "expected_facts": "При Index-Only Scan, если все необходимые запросу данные доступны в индексе и проверка видимости позволяет не обращаться к таблице.",
+        "sources": [
+            "docs/indexes/11-9-index-only-scans.md"
+        ]
+    },
+    {
+        "id": 5,
+        "type": "paraphrased",
+        "question": "Как влияет порядок столбцов составного индекса на возможность его использования?",
+        "expected_facts": "Порядок столбцов влияет на то, для каких условий поиска индекс может эффективно применяться; особенно важны ограничения на ведущие столбцы.",
+        "sources": [
+            "docs/indexes/11-3-multicolumn-indexes.md"
+        ]
+    },
+    {
+        "id": 6,
+        "type": "paraphrased",
+        "question": "Почему частичный индекс может занимать меньше места и ускорять запросы?",
+        "expected_facts": "Он содержит записи только для строк, удовлетворяющих предикату индекса, поэтому может быть меньше и эффективнее для подходящих запросов.",
+        "sources": [
+            "docs/indexes/11-8-partial-indexes.md"
+        ]
+    },
+    {
+        "id": 7,
+        "type": "multi_source",
+        "question": "Почему B-tree может ускорить ORDER BY LIMIT и как проверить по плану, что отдельная сортировка не выполняется?",
+        "expected_facts": "B-tree может возвращать строки в нужном порядке без отдельной сортировки. В плане выполнения нужно проверить наличие или отсутствие узла Sort.",
+        "sources": [
+            "docs/indexes/11-4-indexes-ordering.md",
+            "docs/query-plans/14-1-using-explain.md"
+        ]
+    },
+    {
+        "id": 8,
+        "type": "multi_source",
+        "question": "Как PostgreSQL объединяет результаты нескольких индексов и как это отображается в плане запроса?",
+        "expected_facts": "PostgreSQL может объединять результаты нескольких индексов с помощью Bitmap Index Scan и BitmapAnd или BitmapOr. В плане это отображается соответствующими узлами.",
+        "sources": [
+            "docs/indexes/11-5-combining-multiple-indexes.md",
+            "docs/query-plans/14-1-using-explain.md"
+        ]
+    },
+    {
+        "id": 9,
+        "type": "multi_source",
+        "question": "Как с помощью EXPLAIN ANALYZE сравнить оценочное и фактическое число строк?",
+        "expected_facts": "EXPLAIN ANALYZE показывает оценочное число строк (rows) и фактическое число обработанных строк (actual rows). Их сравнение позволяет оценить точность оценок планировщика.",
+        "sources": [
+            "docs/query-plans/14-1-using-explain.md"
+        ]
+    },
+    {
+        "id": 10,
+        "type": "no_answer",
+        "question": "Какое максимальное количество одновременных подключений выдержит мой сервер PostgreSQL?",
+        "expected_facts": "В корпусе нет данных о конфигурации и ресурсах конкретного сервера.",
+        "sources": []
+    },
+    {
+        "id": 11,
+        "type": "no_answer",
+        "question": "Сколько миллисекунд будет выполняться запрос на моей базе данных?",
+        "expected_facts": "В корпусе нет данных о конкретной базе, запросе и условиях его выполнения.",
+        "sources": []
+    },
+    {
+        "id": 12,
+        "type": "no_answer",
+        "question": "Какой индекс обеспечит максимальную скорость на моей конкретной таблице при неизвестном распределении данных?",
+        "expected_facts": "В корпусе нет сведений о конкретной таблице, данных и нагрузке, необходимых для выбора оптимального индекса.",
+        "sources": []
+    }
+]
